@@ -1,9 +1,21 @@
 import type { NextConfig } from "next";
+import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 
-const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
-};
+// On GitHub Pages a project repo is served from /<repo> (e.g. /me).
+// The deploy workflow sets BASE_PATH; locally it is empty.
+const basePath = process.env.BASE_PATH ?? "";
 
-export default nextConfig;
+export default function config(phase: string): NextConfig {
+  const isDev = phase === PHASE_DEVELOPMENT_SERVER;
+
+  return {
+    // The admin panel and its API live in *.dev.tsx / *.dev.ts files.
+    // They are only routed by `next dev`, so the static export never contains them.
+    pageExtensions: isDev ? ["dev.tsx", "dev.ts", "tsx", "ts"] : ["tsx", "ts"],
+    output: isDev ? undefined : "export",
+    basePath,
+    trailingSlash: true,
+    images: { unoptimized: true },
+    env: { NEXT_PUBLIC_BASE_PATH: basePath },
+  };
+}

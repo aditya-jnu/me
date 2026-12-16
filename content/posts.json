@@ -1,0 +1,12 @@
+[
+  {
+    "id": "post-hello",
+    "slug": "hello-world",
+    "title": "Hello, world",
+    "excerpt": "Why I built this site and how it works.",
+    "date": "2026-12-09",
+    "tags": ["meta"],
+    "draft": false,
+    "content": "<p>This is the first post on the new site. It was written in the admin panel's rich text editor and saved as plain JSON in the repo.</p><h2>How it works</h2><ul><li><p>Content lives in <code>content/*.json</code>.</p></li><li><p>The admin panel at <code>/admin</code> runs only locally, with <code>npm run dev</code>.</p></li><li><p>Pressing <strong>publish</strong> commits and pushes, and GitHub Actions rebuilds the static site.</p></li></ul><blockquote><p>Replace this post with your own.</p></blockquote>"
+  }
+]
