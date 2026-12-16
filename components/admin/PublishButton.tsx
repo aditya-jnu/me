@@ -33,7 +33,7 @@ export default function PublishButton() {
   const pending = status.changed.length + status.ahead;
 
   async function publish() {
-    if (!window.confirm("Commit content changes and push? GitHub Actions will rebuild the site.")) return;
+    if (!window.confirm("Commit content changes and push them to GitHub?")) return;
     setBusy(true);
     setMessage(null);
     try {

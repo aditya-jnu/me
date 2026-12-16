@@ -16,7 +16,7 @@ public/uploads/         ← images uploaded from the admin
   The `.dev.*` extension is only routed by `next dev` (see `next.config.ts`), so the
   admin and its write API never exist in the deployed site.
 - **Publishing**: the admin **publish** button commits `content/` and `public/uploads/`
-  and pushes. The GitHub Action in `.github/workflows/deploy.yml` builds and deploys.
+  and pushes them to GitHub.
 
 ## Editing content
 
@@ -41,10 +41,8 @@ The dev server binds to `127.0.0.1` only, because the admin API writes files and
    git add -A && git commit -m "Initial site"
    git push -u origin main
    ```
-2. On GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. The site goes live at `https://<you>.github.io/me/`.
-
-After that, editing in `/admin` and pressing **publish** is enough.
+2. Build the site with `BASE_PATH=/me npm run build` and host the `out/` folder.
+   For GitHub Pages, publish `out/` to a branch and select it under **Settings → Pages**.
 
 ## Other commands
 

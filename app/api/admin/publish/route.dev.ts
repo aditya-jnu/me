@@ -36,7 +36,7 @@ export async function GET() {
   }
 }
 
-/** Commit content changes and push. GitHub Actions then rebuilds the site. */
+/** Commit content changes and push them to GitHub. */
 export async function POST() {
   try {
     const before = await status();

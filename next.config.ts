@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 
 // On GitHub Pages a project repo is served from /<repo> (e.g. /me).
-// The deploy workflow sets BASE_PATH; locally it is empty.
+// Set BASE_PATH=/me when building for GitHub Pages; locally it is empty.
 const basePath = process.env.BASE_PATH ?? "";
 
 export default function config(phase: string): NextConfig {
