@@ -33,16 +33,14 @@ Drafts appear in `npm run dev` (marked "draft") and are left out of the producti
 
 The dev server binds to `127.0.0.1` only, because the admin API writes files and runs git.
 
-## First deploy
+## Deploy
 
-1. Create an empty GitHub repo named `me`, then:
-   ```bash
-   git remote add origin git@github.com:<you>/me.git
-   git add -A && git commit -m "Initial site"
-   git push -u origin main
-   ```
-2. Build the site with `BASE_PATH=/me npm run build` and host the `out/` folder.
-   For GitHub Pages, publish `out/` to a branch and select it under **Settings → Pages**.
+Deployment is automatic: every push to `main` runs `.github/workflows/deploy.yml`,
+which builds with `BASE_PATH=/me` and publishes `out/` to GitHub Pages.
+
+One-time setup: **Settings → Pages → Source → GitHub Actions**.
+
+The site is served at `https://<you>.github.io/me/`. Progress is in the repo's **Actions** tab.
 
 ## Other commands
 
